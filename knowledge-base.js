@@ -26,9 +26,9 @@ const knowledgeBase = [
     { keywords: ["zenix", "ia", "chatbot", "inteligencia artificial"], answer: "Zenix IA es nuestra creación propia. Podemos integrar sistemas similares en tu empresa para automatizar ventas y soporte 24/7." },
 
     // ====================== GENERAL ======================
-    { keywords: ["precio", "costo", "cuanto vale", "tarifa"], answer: "El diagnóstico básico es gratuito si realizas la reparación. Los precios varían según el repuesto. Escríbenos al WhatsApp 904818986 para un presupuesto." },
+    { keywords: ["precio", "costo", "cuanto vale", "tarifa"], answer: "El diagnóstico básico es gratuito si realizas la reparación. Los precios varían según el repuesto. Escríbenos al WhatsApp +51 953 664 980 para un presupuesto." },
     { keywords: ["horario", "atencion", "abierto"], answer: "Atendemos de Lunes a Sábado de 9:00 AM a 7:00 PM. Ubícanos en Ayacucho, Perú." },
-    { keywords: ["contacto", "whatsapp", "telefono", "celular"], answer: "Contacto directo: WhatsApp +51 904818986. Email: sdkfinix@gmail.com." }
+    { keywords: ["contacto", "whatsapp", "telefono", "celular"], answer: "Contacto directo: WhatsApp +51 953 664 980. Email: sdkfinix@gmail.com." }
 ];
 
 function findBestResponse(userMessage) {

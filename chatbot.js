@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const chatSend = document.getElementById('chat-send');
     const chatBtn = document.getElementById('chat-btn');
     const chatWindow = document.getElementById('chat-window');
+    const chatWindowUsesHiddenClass = chatWindow?.classList.contains('hidden') ?? false;
     const chatHeader = document.getElementById('chat-header');
     const chatInputArea = document.getElementById('chat-input-area');
     const chatClose = document.getElementById('chat-close');
@@ -154,6 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function openChatWindow() {
         if (!chatWindow) return;
+        chatWindow.classList.remove('hidden');
         chatWindow.classList.add('active');
         chatInput?.focus();
         if (chatBody.innerHTML.trim() === "") addSuggestions();
@@ -162,6 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function closeChatWindow() {
         if (!chatWindow) return;
         chatWindow.classList.remove('active');
+        if (chatWindowUsesHiddenClass) chatWindow.classList.add('hidden');
     }
 
     function toggleChatWindow() {
@@ -218,7 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const typing = showTyping();
 
         // ==================== NUEVA LÓGICA OFFLINE + ONLINE ====================
-        let reply = "";
+        let reply = null;
 
         // 1. Intentar responder con la base de conocimiento local (siempre)
         if (typeof findBestResponse === 'function') {
@@ -241,15 +244,26 @@ document.addEventListener('DOMContentLoaded', () => {
                     body: JSON.stringify({ message: text })
                 });
 
+                if (!response.ok) {
+                    throw new Error(`El servicio respondió con HTTP ${response.status}`);
+                }
+
                 const data = await response.json();
-                reply = data.reply || reply;   // Si la IA responde bien, la usamos
+                if (typeof data.reply === 'string' && data.reply.trim()) {
+                    reply = data.reply.trim();
+                }
             } catch (error) {
-                // Si falla la API, nos quedamos con la respuesta offline
-                console.log("API offline, usando conocimiento local");
+                console.error("No se pudo obtener respuesta de Zenix IA.", error);
             }
         }
 
         if (typing) typing.remove();
+
+        if (typeof reply !== 'string' || !reply.trim()) {
+            reply = navigator.onLine
+                ? "No pude obtener una respuesta en este momento. Intenta de nuevo o contáctanos por WhatsApp al +51 953 664 980."
+                : "No tienes conexión a internet y no encontré una respuesta local para esa consulta. Intenta de nuevo cuando estés en línea o contáctanos por WhatsApp al +51 953 664 980.";
+        }
 
         // Mostrar la respuesta
         addMessage(reply, 'bot');
