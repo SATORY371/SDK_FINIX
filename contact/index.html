@@ -48,7 +48,7 @@
     </div>
 
     <section class="page-content">
-        <form action="#" method="POST" onsubmit="event.preventDefault(); alert('✅ Mensaje enviado a SDK FINIX. Te contactaremos pronto.'); this.reset();" class="reveal">
+        <form id="contact-form" class="reveal">
             <input type="text"  name="name"    placeholder="Tu Nombre o Empresa" required>
             <input type="email" name="email"   placeholder="Correo Electrónico"  required>
             <input type="text"  name="subject" placeholder="Asunto (Ej: Cotización Desarrollo Web)">
@@ -58,7 +58,7 @@
 
         <div class="content-block reveal" style="margin-top:0; text-align:center;">
             <h2>Información Directa</h2>
-            <p style="margin-bottom:0.75rem;">📞 <strong>WhatsApp:</strong> +51 953 664 980</p>
+            <p style="margin-bottom:0.75rem;">📞 <strong>WhatsApp:</strong> <a href="https://wa.me/51953664980?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20contacto%20de%20SDK%20FINIX%20y%20quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer">+51 953 664 980</a></p>
             <p style="margin-bottom:0.75rem;">✉️ <strong>Email:</strong> sdkfinix@gmail.com</p>
             <p>🕐 <strong>Horarios:</strong> Lunes a Sábado · 9:00 AM – 6:30 PM</p>
         </div>
@@ -90,5 +90,19 @@
             <button id="chat-btn" title="Chatear con Zenix">💬</button>
         </div>
     </div>
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', (event) => {
+            event.preventDefault();
+            const formData = new FormData(event.currentTarget);
+            const message = [
+                'Hola, vengo de la página de contacto de SDK FINIX y quisiera hacer una consulta.',
+                `Nombre: ${formData.get('name')}`,
+                `Correo: ${formData.get('email')}`,
+                `Asunto: ${formData.get('subject') || 'No especificado'}`,
+                `Mensaje: ${formData.get('message')}`
+            ].join('\n');
+            window.location.assign(`https://wa.me/51953664980?text=${encodeURIComponent(message)}`);
+        });
+    </script>
 </body>
 </html>
