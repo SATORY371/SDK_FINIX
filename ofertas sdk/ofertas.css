@@ -244,17 +244,6 @@ a {
     color: #10091c;
 }
 
-.button-secondary {
-    background: var(--offer-cyan);
-    color: #031114;
-}
-
-.button-danger {
-    border: 1px solid rgba(248, 113, 113, 0.4);
-    background: transparent;
-    color: #fca5a5;
-}
-
 .validation-panel {
     display: grid;
     grid-template-columns: 0.85fr 1.15fr;
@@ -338,35 +327,6 @@ a {
     line-height: 1.5;
 }
 
-.manager-panel {
-    margin: 28px 0 72px;
-    padding: 22px 24px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 18px;
-    background: rgba(15, 15, 20, 0.78);
-}
-
-.manager-panel summary {
-    color: #e4e4e7;
-    font-weight: 800;
-    cursor: pointer;
-}
-
-.manager-note {
-    margin: 14px 0 22px;
-    color: #fbbf24;
-    font-size: 0.82rem;
-    line-height: 1.6;
-}
-
-.manager-form {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.full-width {
-    grid-column: 1 / -1;
-}
-
 .site-footer {
     padding: 28px 20px;
     border-top: 1px solid rgba(255, 255, 255, 0.07);
@@ -413,11 +373,4 @@ a {
         flex-direction: column;
     }
 
-    .manager-form {
-        grid-template-columns: 1fr;
-    }
-
-    .full-width {
-        grid-column: auto;
-    }
 }

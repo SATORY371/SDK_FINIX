@@ -1,40 +1,113 @@
 (() => {
-    const storageKey = "sdk-finix-repair-mobile-offers-v1";
     const whatsappNumber = "51953664980";
-    const offerForm = document.querySelector("#offer-form");
+    const offerExpiration = "2027-03-31";
+    const repairRequirements = "Válida hasta el 31/03/2027. Descuento solo en mano de obra; repuestos y piezas no incluidos. No acumulable con otras promociones y sujeto a evaluación del equipo.";
+    const developmentRequirements = "Válida hasta el 31/03/2027. Descuento en el servicio profesional; licencias, dominio, hosting y servicios de terceros no incluidos. No acumulable con otras promociones.";
+    // Only the site developer publishes or updates offers in this list.
+    const offers = [
+        {
+            id: "mobile-screen",
+            title: "Cambio de pantalla de móvil",
+            benefit: "30% de descuento en mano de obra",
+            description: "Para el servicio de cambio de pantalla en teléfonos móviles.",
+            requirements: repairRequirements,
+            expiresAt: offerExpiration
+        },
+        {
+            id: "mobile-battery",
+            title: "Cambio de batería de móvil",
+            benefit: "25% de descuento en mano de obra",
+            description: "Para el servicio de reemplazo de batería de teléfonos móviles.",
+            requirements: repairRequirements,
+            expiresAt: offerExpiration
+        },
+        {
+            id: "mobile-board",
+            title: "Reparación de placa de móvil",
+            benefit: "20% de descuento en mano de obra",
+            description: "Para diagnóstico y reparación electrónica de placa base.",
+            requirements: repairRequirements,
+            expiresAt: offerExpiration
+        },
+        {
+            id: "tablet-repair",
+            title: "Reparación de tablet",
+            benefit: "20% de descuento en mano de obra",
+            description: "Para reparaciones de pantalla, batería o centro de carga de tablets.",
+            requirements: repairRequirements,
+            expiresAt: offerExpiration
+        },
+        {
+            id: "laptop-maintenance",
+            title: "Mantenimiento preventivo de laptop",
+            benefit: "20% de descuento en mano de obra",
+            description: "Para limpieza interna y mantenimiento preventivo de laptops.",
+            requirements: repairRequirements,
+            expiresAt: offerExpiration
+        },
+        {
+            id: "laptop-screen",
+            title: "Cambio de pantalla de laptop",
+            benefit: "15% de descuento en mano de obra",
+            description: "Para el servicio de instalación de pantalla compatible.",
+            requirements: repairRequirements,
+            expiresAt: offerExpiration
+        },
+        {
+            id: "desktop-maintenance",
+            title: "Mantenimiento y optimización de PC",
+            benefit: "15% de descuento en mano de obra",
+            description: "Para mantenimiento preventivo, limpieza y optimización de computadoras de escritorio.",
+            requirements: repairRequirements,
+            expiresAt: offerExpiration
+        },
+        {
+            id: "printer-maintenance",
+            title: "Mantenimiento de impresora",
+            benefit: "10% de descuento en mano de obra",
+            description: "Para limpieza de cabezales, mantenimiento y solución de problemas de alimentación de papel.",
+            requirements: repairRequirements,
+            expiresAt: offerExpiration
+        },
+        {
+            id: "copier-maintenance",
+            title: "Mantenimiento de fotocopiadora",
+            benefit: "2% de descuento en mano de obra",
+            description: "Para mantenimiento preventivo y configuración de fotocopiadoras de oficina.",
+            requirements: repairRequirements,
+            expiresAt: offerExpiration
+        },
+        {
+            id: "web-development",
+            title: "Desarrollo web",
+            benefit: "20% de descuento en el servicio profesional",
+            description: "Para proyectos de páginas web, tiendas online y aplicaciones web.",
+            requirements: developmentRequirements,
+            expiresAt: offerExpiration
+        },
+        {
+            id: "desktop-development",
+            title: "Desarrollo de software de escritorio",
+            benefit: "15% de descuento en el servicio profesional",
+            description: "Para aplicaciones de escritorio, automatización y optimización de software.",
+            requirements: developmentRequirements,
+            expiresAt: offerExpiration
+        },
+        {
+            id: "mobile-development",
+            title: "Desarrollo de aplicaciones móviles",
+            benefit: "20% de descuento en el servicio profesional",
+            description: "Para proyectos de aplicaciones iOS, Android y multiplataforma.",
+            requirements: developmentRequirements,
+            expiresAt: offerExpiration
+        }
+    ];
     const validationForm = document.querySelector("#validation-form");
     const offersList = document.querySelector("#offers-list");
     const offerSelect = document.querySelector("#validation-offer");
     const offerCount = document.querySelector("#offer-count");
-    const managerStatus = document.querySelector("#manager-status");
     const validationStatus = document.querySelector("#validation-status");
     const validationSubmit = document.querySelector("#validation-submit");
-
-    function isOffer(value) {
-        return value !== null &&
-            typeof value === "object" &&
-            typeof value.id === "string" &&
-            typeof value.title === "string" &&
-            typeof value.benefit === "string" &&
-            typeof value.description === "string" &&
-            typeof value.requirements === "string" &&
-            typeof value.expiresAt === "string";
-    }
-
-    function readOffers() {
-        const savedOffers = localStorage.getItem(storageKey);
-        if (savedOffers === null) return [];
-
-        const parsedOffers = JSON.parse(savedOffers);
-        if (!Array.isArray(parsedOffers) || !parsedOffers.every(isOffer)) {
-            throw new Error("El contenido guardado no tiene el formato esperado.");
-        }
-        return parsedOffers;
-    }
-
-    function saveOffers(offers) {
-        localStorage.setItem(storageKey, JSON.stringify(offers));
-    }
 
     function createTextElement(tagName, className, text) {
         const element = document.createElement(tagName);
@@ -48,17 +121,12 @@
         return !Number.isNaN(expiration.getTime()) && expiration >= new Date();
     }
 
-    function renderOffers() {
-        let offers;
-        try {
-            offers = readOffers();
-        } catch (error) {
-            managerStatus.textContent = `No se pudieron cargar las ofertas: ${error.message}`;
-            validationStatus.textContent = "Revisa el almacenamiento de este navegador antes de solicitar una validación.";
-            offersList.replaceChildren(createTextElement("p", "empty-state", "No se pudieron cargar las ofertas guardadas."));
-            return;
-        }
+    function formatExpiration(date) {
+        const [year, month, day] = date.split("-");
+        return `${day}/${month}/${year}`;
+    }
 
+    function renderOffers() {
         const activeOffers = offers.filter(isOfferActive);
         offersList.replaceChildren();
         offerSelect.replaceChildren(new Option(
@@ -72,7 +140,7 @@
             const empty = document.createElement("div");
             empty.className = "empty-state";
             empty.appendChild(createTextElement("h3", "", "Aún no hay ofertas vigentes"));
-            empty.appendChild(createTextElement("p", "", "Cuando agreguemos una promoción, aparecerá aquí con sus requisitos y fecha de vencimiento."));
+            empty.appendChild(createTextElement("p", "", "SDK FINIX publicará aquí las promociones disponibles. Para consultas, contáctanos por WhatsApp."));
             offersList.appendChild(empty);
             return;
         }
@@ -84,88 +152,31 @@
             card.appendChild(createTextElement("h3", "", offer.title));
             card.appendChild(createTextElement("p", "offer-description", offer.description));
             card.appendChild(createTextElement("p", "offer-requirements", `Requisitos: ${offer.requirements}`));
-            card.appendChild(createTextElement("p", "offer-expiration", `Válida hasta ${offer.expiresAt}`));
+            card.appendChild(createTextElement("p", "offer-expiration", `Válida hasta ${formatExpiration(offer.expiresAt)}`));
 
             const actions = document.createElement("div");
             actions.className = "offer-actions";
             const selectButton = document.createElement("button");
             selectButton.className = "button button-primary";
             selectButton.type = "button";
-            selectButton.textContent = "Solicitar validación";
+            selectButton.textContent = "Seleccionar esta oferta";
             selectButton.addEventListener("click", () => {
                 offerSelect.value = offer.id;
                 validationForm.scrollIntoView({ behavior: "smooth", block: "center" });
                 validationForm.elements.customerName.focus({ preventScroll: true });
             });
             actions.appendChild(selectButton);
-
-            const deleteButton = document.createElement("button");
-            deleteButton.className = "button button-danger";
-            deleteButton.type = "button";
-            deleteButton.textContent = "Eliminar";
-            deleteButton.setAttribute("aria-label", `Eliminar oferta: ${offer.title}`);
-            deleteButton.addEventListener("click", () => {
-                const confirmed = window.confirm(`¿Eliminar la oferta "${offer.title}" de este dispositivo?`);
-                if (!confirmed) return;
-                try {
-                    saveOffers(readOffers().filter(item => item.id !== offer.id));
-                    managerStatus.textContent = "La oferta se eliminó de este dispositivo.";
-                    renderOffers();
-                } catch (error) {
-                    managerStatus.textContent = `No se pudo eliminar la oferta: ${error.message}`;
-                }
-            });
-            actions.appendChild(deleteButton);
             card.appendChild(actions);
             offersList.appendChild(card);
             offerSelect.add(new Option(offer.title, offer.id));
         });
     }
 
-    offerForm.addEventListener("submit", event => {
-        event.preventDefault();
-        if (!offerForm.reportValidity()) return;
-
-        const formData = new FormData(offerForm);
-        const offer = {
-            id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-            title: formData.get("title").trim(),
-            benefit: formData.get("benefit").trim(),
-            description: formData.get("description").trim(),
-            requirements: formData.get("requirements").trim(),
-            expiresAt: formData.get("expiresAt")
-        };
-
-        if (new Date(`${offer.expiresAt}T23:59:59`) < new Date()) {
-            managerStatus.textContent = "La fecha de vencimiento debe ser hoy o una fecha futura.";
-            return;
-        }
-        if (Object.values(offer).some(value => typeof value === "string" && value.trim() === "")) {
-            managerStatus.textContent = "Completa todos los campos de la oferta.";
-            return;
-        }
-
-        try {
-            saveOffers([...readOffers(), offer]);
-            offerForm.reset();
-            managerStatus.textContent = "Oferta agregada y guardada en este dispositivo.";
-            renderOffers();
-        } catch (error) {
-            managerStatus.textContent = `No se pudo guardar la oferta: ${error.message}`;
-        }
-    });
-
     validationForm.addEventListener("submit", event => {
         event.preventDefault();
         if (!validationForm.reportValidity()) return;
 
-        let offer;
-        try {
-            offer = readOffers().find(item => item.id === offerSelect.value && isOfferActive(item));
-        } catch (error) {
-            validationStatus.textContent = `No se pudo verificar la oferta: ${error.message}`;
-            return;
-        }
+        const offer = offers.find(item => item.id === offerSelect.value && isOfferActive(item));
         if (!offer) {
             validationStatus.textContent = "Selecciona una oferta vigente para continuar.";
             renderOffers();
@@ -174,13 +185,12 @@
 
         const formData = new FormData(validationForm);
         const message = [
-            "Hola, quiero solicitar la validación manual de una oferta de SDK FINIX.",
+            "Hola, quiero solicitar esta oferta disponible de SDK FINIX:",
             `Oferta: ${offer.title} (${offer.benefit})`,
             `Nombre: ${formData.get("customerName").trim()}`,
             `Mi WhatsApp: ${formData.get("customerPhone").trim()}`,
-            `Perfiles o enlaces para validar: ${formData.get("verificationLinks").trim() || "Los enviaré por este chat si son necesarios."}`,
             `Requisitos de la oferta: ${offer.requirements}`,
-            "Confirmo que cumplo los requisitos y solicito que el equipo los revise antes de canjear la oferta."
+            "Por favor, confirmen las condiciones y disponibilidad de esta oferta."
         ].join("\n");
         window.location.assign(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`);
     });

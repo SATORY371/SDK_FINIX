@@ -13,6 +13,15 @@
     <meta property="og:title" content="Contacto | SDK FINIX">
     <meta property="og:url" content="https://sdkfinix.com/contact/">
     <link rel="stylesheet" href="../style.css">
+    <style>
+        #contact-form label {
+            display: grid;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+    </style>
     <script>
         if ((window.location.protocol === 'http:' || window.location.protocol === 'https:') &&
             window.location.pathname.endsWith("index.html")) {
@@ -49,12 +58,61 @@
     </div>
 
     <section class="page-content">
+        <p>Completa el formulario y se abrirá Gmail con el correo preparado para <strong>sdkfinix@gmail.com</strong>. Revisa el mensaje y pulsa Enviar desde Gmail.</p>
         <form id="contact-form" class="reveal">
-            <input type="text"  name="name"    placeholder="Tu Nombre o Empresa" required>
-            <input type="email" name="email"   placeholder="Correo Electrónico"  required>
-            <input type="text"  name="subject" placeholder="Asunto (Ej: Cotización Desarrollo Web)">
-            <textarea name="message" rows="5"  placeholder="¿Cómo podemos ayudarte?" required></textarea>
-            <button type="submit" class="btn" style="width:100%; justify-content:center;">Enviar Mensaje →</button>
+            <label>
+                Tu nombre o empresa
+                <input type="text" name="name" maxlength="80" autocomplete="name" placeholder="Ej.: María Pérez" required>
+            </label>
+            <label>
+                Correo electrónico
+                <input type="email" name="email" maxlength="254" autocomplete="email" placeholder="tunombre@correo.com" required>
+            </label>
+            <label>
+                Número de contacto para llamarte
+                <input type="tel" name="phone" maxlength="25" autocomplete="tel" placeholder="+51 999 999 999" required>
+            </label>
+            <label>
+                Falla o servicio que necesitas (busca y selecciona)
+                <input type="search" name="issue" list="issue-options" maxlength="120" placeholder="Escribe para buscar una opción..." autocomplete="off" required>
+            </label>
+            <datalist id="issue-options">
+                <option value="Móvil o tablet — Pantalla rota o táctil no responde">
+                <option value="Móvil o tablet — No enciende">
+                <option value="Móvil o tablet — Batería se descarga rápido">
+                <option value="Móvil o tablet — No carga o pin de carga dañado">
+                <option value="Móvil o tablet — Mojado o daño por líquido">
+                <option value="Móvil o tablet — Placa, señal, Face ID o Touch ID">
+                <option value="Móvil o tablet — Recuperación de datos o problema de software">
+                <option value="Laptop — No enciende o falla la placa">
+                <option value="Laptop — Pantalla rota o dañada">
+                <option value="Laptop — Bisagra, teclado o pin de carga">
+                <option value="Laptop — Se calienta, está lenta o necesita mantenimiento">
+                <option value="Laptop — Ampliar memoria RAM o almacenamiento SSD">
+                <option value="PC de escritorio — No enciende o presenta fallas">
+                <option value="PC de escritorio — Está lenta, se calienta o necesita mantenimiento">
+                <option value="PC de escritorio — Ensamblaje o mejora de componentes">
+                <option value="Impresora — No imprime bien o tiene cabezales tapados">
+                <option value="Impresora — Atasco de papel o falla de arrastre">
+                <option value="Impresora — Almohadillas, reset o sistema continuo de tinta">
+                <option value="Fotocopiadora — Código de error o no enciende">
+                <option value="Fotocopiadora — Atasco, fusor o unidad de imagen">
+                <option value="Fotocopiadora — Escáner o configuración de red">
+                <option value="Desarrollo — Página web o tienda online">
+                <option value="Desarrollo — Aplicación web o sistema a medida">
+                <option value="Desarrollo — Programa de escritorio">
+                <option value="Desarrollo — Aplicación móvil para Android o iOS">
+                <option value="Otra falla o consulta">
+            </datalist>
+            <label>
+                Asunto del correo
+                <input type="text" name="subject" maxlength="120" placeholder="Ej.: Cotización o reparación de equipo" required>
+            </label>
+            <label>
+                Cuéntanos más detalles
+                <textarea name="message" rows="5" maxlength="800" placeholder="Describe qué ocurre, desde cuándo y el modelo del equipo si lo conoces." required></textarea>
+            </label>
+            <button type="submit" class="btn" style="width:100%; justify-content:center;">Continuar a Gmail →</button>
         </form>
 
         <div class="content-block reveal" style="margin-top:0; text-align:center;">
@@ -96,13 +154,23 @@
             event.preventDefault();
             const formData = new FormData(event.currentTarget);
             const message = [
-                'Hola, vengo de la página de contacto de SDK FINIX y quisiera hacer una consulta.',
-                `Nombre: ${formData.get('name')}`,
-                `Correo: ${formData.get('email')}`,
-                `Asunto: ${formData.get('subject') || 'No especificado'}`,
-                `Mensaje: ${formData.get('message')}`
+                'Hola, equipo de SDK FINIX:',
+                '',
+                `Falla o servicio: ${formData.get('issue').trim()}`,
+                `Número para llamarme: ${formData.get('phone').trim()}`,
+                formData.get('message').trim(),
+                '',
+                '---',
+                `Nombre: ${formData.get('name').trim()}`,
+                `Correo para responder: ${formData.get('email').trim()}`
             ].join('\n');
-            window.location.assign(`https://wa.me/51953664980?text=${encodeURIComponent(message)}`);
+            const gmailUrl = new URL('https://mail.google.com/mail/');
+            gmailUrl.searchParams.set('view', 'cm');
+            gmailUrl.searchParams.set('fs', '1');
+            gmailUrl.searchParams.set('to', 'sdkfinix@gmail.com');
+            gmailUrl.searchParams.set('su', formData.get('subject').trim());
+            gmailUrl.searchParams.set('body', message);
+            window.location.assign(gmailUrl.toString());
         });
     </script>
 </body>

@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Consulta las ofertas de reparación móvil de SDK FINIX y solicita la validación de sus requisitos.">
+    <meta name="description" content="Consulta ofertas vigentes de reparación y desarrollo de SDK FINIX y solicita una oferta por WhatsApp.">
     <link rel="icon" type="image/x-icon" href="../IMAGEN/SDK-FINIX.ico">
-    <title>Ofertas Mobile | SDK FINIX</title>
+    <title>Ofertas de Servicios | SDK FINIX</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="ofertas.css">
     <link rel="stylesheet" href="../css/mobile-menu.css">
@@ -16,31 +16,33 @@
     <div class="page-glow" aria-hidden="true"></div>
     <nav class="site-nav">
         <div class="nav-inner">
-            <a class="brand" href="../repair-mobile/index.html">
+            <a class="brand" href="../index.html">
                 <img src="../IMAGEN/SDK-FINIX.ico" alt="" width="32" height="32">
-                <span>REPARACION <strong>MOVIL</strong></span>
+                <span>SDK <strong>FINIX</strong></span>
             </a>
             <div class="nav-links hidden md:flex">
                 <a href="../index.html">Inicio</a>
-                <a href="../repair-mobile/index.html">Laboratorio</a>
-                <a href="../repair-mobile/index.html#precios">Precios</a>
+                <a href="../services/index.html">Servicios</a>
                 <a href="ofertas.html" aria-current="page">Ofertas</a>
+                <a href="../about/index.html">Nosotros</a>
+                <a href="../zenix/index.html">Zenix IA</a>
+                <a href="../contact/index.html">Contacto</a>
             </div>
-            <a class="nav-cta" href="https://wa.me/51953664980">Contactar</a>
+            <a class="nav-cta" href="https://wa.me/51953664980">WhatsApp</a>
         </div>
     </nav>
 
     <main class="page-content">
         <header class="hero">
-            <p class="eyebrow">SDK FINIX / BENEFICIOS MOBILE</p>
-            <h1>Ofertas <span>Mobile</span></h1>
-            <p>Encuentra promociones para tu equipo y solicita que nuestro equipo revise si cumples los requisitos antes de canjearlas.</p>
+            <p class="eyebrow">SDK FINIX / PROMOCIONES</p>
+            <h1>Ofertas <span>de Servicios</span></h1>
+            <p>Promociones vigentes para nuestros servicios de reparación, mantenimiento y desarrollo. Solicita la que te interese por WhatsApp.</p>
         </header>
 
         <section class="offers-section" aria-labelledby="offers-heading">
             <div class="section-heading">
                 <div>
-                    <p class="eyebrow">PROMOCIONES VIGENTES</p>
+                    <p class="eyebrow">REPARACIÓN, MANTENIMIENTO Y DESARROLLO</p>
                     <h2 id="offers-heading">Ofertas disponibles</h2>
                 </div>
                 <span id="offer-count" class="offer-count">0 ofertas</span>
@@ -51,14 +53,14 @@
         <section class="validation-panel" aria-labelledby="validation-heading">
             <div>
                 <p class="eyebrow">REVISIÓN POR NUESTRO EQUIPO</p>
-                <h2 id="validation-heading">Solicita validar tu oferta</h2>
-                <p class="panel-copy">Indícanos cuál oferta quieres usar y confirma que cumples sus requisitos. Te contactaremos por WhatsApp para revisar tu solicitud; la confirmación no es automática.</p>
+                <h2 id="validation-heading">Solicita tu oferta por WhatsApp</h2>
+                <p class="panel-copy">Selecciona una oferta disponible y envíanos tu solicitud por WhatsApp al +51 953 664 980. El mensaje incluirá la oferta seleccionada; nuestro equipo confirmará sus condiciones.</p>
             </div>
             <form id="validation-form" class="form-grid">
                 <label>
                     Oferta
                     <select id="validation-offer" name="offer" required>
-                        <option value="">Primero agrega una oferta disponible</option>
+                        <option value="">No hay ofertas disponibles</option>
                     </select>
                 </label>
                 <label>
@@ -69,49 +71,16 @@
                     Tu número de WhatsApp
                     <input name="customerPhone" type="tel" maxlength="25" autocomplete="tel" placeholder="+51 999 999 999" required>
                 </label>
-                <label>
-                    Tus perfiles o enlaces públicos (opcional)
-                    <textarea name="verificationLinks" rows="2" maxlength="400" placeholder="Comparte tus usuarios o enlaces para ayudarnos a revisar los requisitos"></textarea>
-                </label>
                 <label class="consent">
                     <input name="requirementsConfirmed" type="checkbox" required>
-                    <span>Confirmo que cumplo los requisitos descritos en la oferta y acepto que SDK FINIX los valide antes de aprobar el beneficio.</span>
+                    <span>Confirmo que leí las condiciones de la oferta y entiendo qué conceptos están incluidos en el descuento.</span>
                 </label>
-                <button id="validation-submit" class="button button-primary" type="submit" disabled>Solicitar validación por WhatsApp</button>
+                <button id="validation-submit" class="button button-primary" type="submit" disabled>Enviar solicitud por WhatsApp</button>
                 <p id="validation-status" class="form-status" role="status"></p>
             </form>
         </section>
-
-        <details class="manager-panel">
-            <summary>Administrar ofertas en este dispositivo</summary>
-            <p class="manager-note">Las ofertas se guardan únicamente en este navegador y no se publican para otros dispositivos. Esta página no tiene inicio de sesión ni almacenamiento compartido.</p>
-            <form id="offer-form" class="form-grid manager-form">
-                <label>
-                    Nombre de la oferta
-                    <input name="title" type="text" maxlength="70" required>
-                </label>
-                <label>
-                    Beneficio (por ejemplo: 15% de descuento)
-                    <input name="benefit" type="text" maxlength="50" required>
-                </label>
-                <label class="full-width">
-                    Descripción
-                    <textarea name="description" rows="3" maxlength="240" required></textarea>
-                </label>
-                <label class="full-width">
-                    Requisitos para obtenerla (por ejemplo, seguir nuestras redes)
-                    <textarea name="requirements" rows="3" maxlength="240" required></textarea>
-                </label>
-                <label>
-                    Válida hasta
-                    <input name="expiresAt" type="date" required>
-                </label>
-                <button class="button button-secondary" type="submit">Agregar oferta</button>
-                <p id="manager-status" class="form-status full-width" role="status"></p>
-            </form>
-        </details>
     </main>
 
-    <footer class="site-footer">© 2026 SDK FINIX // MOBILE DIVISION</footer>
+    <footer class="site-footer">© 2026 SDK FINIX // OFERTAS DE SERVICIOS</footer>
 </body>
 </html>
